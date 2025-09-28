@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Footer Test</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main></main>
+    <!-- Footer 本體 -->
+    <footer class="bg-white w-full h-[562px] flex items-center justify-center">
+      <div
+        class="bg-[var(--color-footer-bg)] relative w-full h-[400px] mx-auto text-center px-4 py-21 flex flex-col justify-center gap-8"
+      >
+        <!-- 格子背景 -->
+        <div
+          class="absolute inset-0 bg-[url('./assets/bg-grid-pattern.svg')] bg-repeat [mask-image:linear-gradient(to_bottom,transparent,black,black,transparent)] [mask-repeat:no-repeat] [mask-size:100%_100%]"
+        ></div>
+        <!-- 波浪裝飾 -->
+        <div
+          class="wave-top pointer-events-none absolute left-0 right-0 top-[-50px] h-[121px] bg-[url('./assets/bg-wave-pattern-up.svg')] bg-no-repeat bg-top bg-cover z-[1]"
+        ></div>
+        <div
+          class="wave-bottom pointer-events-none absolute left-0 right-0 bottom-[-50px] h-[121px] bg-[url('./assets/bg-wave-pattern-bottom.svg')] bg-no-repeat bg-bottom bg-cover z-[1]"
+        ></div>
+        <!-- 主要內容 -->
+        <div class="flex flex-col gap-10 justify-center items-center">
+          <div class="flex flex-col gap-4">
+            <h3>DON’T MISS OUT</h3>
+            <p>
+              Get the latest news and updates delivered straight to your inbox.
+            </p>
+          </div>
+          <form class="relative w-full sm:w-[688px]">
+            <input type="email" placeholder="your email address" />
+            <button type="submit" class="subscribe-btn">
+              <span class="text-wrapper">
+                <span class="text">SUBSCRIBE</span>
+                <span class="text">SUBSCRIBE</span>
+              </span>
+            </button>
+            <span class="subscribe-rainbow"></span>
+          </form>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

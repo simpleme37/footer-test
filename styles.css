@@ -1,0 +1,197 @@
+:root {
+  /* footer 背景色 */
+  --color-footer-bg: #faf338;
+
+  /* 文字色 */
+  --color-yellow-dark: #494706;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* 字型設定 */
+  --font-body: "Outfit", sans-serif;
+}
+
+body {
+  background: #e1e1e1;
+  font-family: var(--font-body);
+  color: var(--color-black);
+}
+
+h3 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 0%;
+  line-height: 100%;
+}
+
+p {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 100%;
+  color: var(--color-yellow-dark);
+}
+
+input {
+  background-color: white;
+  width: 100%;
+  height: 100px;
+  padding-left: 36px;
+  padding-right: 120px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  border-radius: 9999px;
+  border: solid 1px black;
+  box-shadow: 6px 1px 0 black, -6px -1px 0 black;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input:focus {
+  outline: none;
+  border: solid 1px black;
+  box-shadow: 6px 1px 0 black, -6px -1px 0 black;
+}
+
+/* 按鈕本體 */
+.subscribe-btn {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  width: 168px;
+  height: 84px;
+  border-radius: 9999px;
+  cursor: pointer;
+  overflow: hidden;
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* 按鈕灰白上層 */
+.subscribe-btn::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: inherit;
+  background: linear-gradient(to top, #ffffff, #e8e8e8);
+  z-index: -1;
+}
+
+/* 按鈕灰白下層 */
+.subscribe-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #ffffff, #e8e8e8);
+  z-index: -2;
+}
+
+/* 彩虹邊邊 */
+.subscribe-rainbow {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 168px;
+  height: 84px;
+  border-radius: 9999px;
+  z-index: 0;
+  border: 2px solid transparent;
+  background: linear-gradient(
+      45deg,
+      #bd00ff 0%,
+      #ccff00 25%,
+      #3958fc 50%,
+      #ccff00 75%,
+      #bd00ff 100%
+    )
+    border-box;
+  background-size: 200% 100%, 200% 100%;
+  background-position: 0% 50%, 0% 50%;
+  transition: background-position 0.8s linear;
+}
+
+/* Hover 時讓彩虹滑動 */
+.subscribe-btn:hover + .subscribe-rainbow {
+  background-position: 100% 50%, 100% 50%;
+}
+
+/* 文字容器 */
+.text-wrapper {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: top 0.8s ease, transform 0.8s ease, opacity 0.2s ease;
+}
+
+/* 文字 Default 狀態 */
+.text:first-child {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 100%;
+}
+.text:last-child {
+  top: -100%;
+  transform: translate(-50%, 0);
+  opacity: 0%;
+}
+
+/* 文字 Hover 狀態 */
+.subscribe-btn:hover .text:first-child {
+  top: 150%;
+  transform: translate(-50%, -50%);
+  opacity: 0%;
+}
+.subscribe-btn:hover .text:last-child {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 100%;
+}
+
+/* 波浪裝飾水平重複 */
+.wave-top,
+.wave-bottom {
+  background-repeat: repeat-x;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform: translateZ(0);
+}
+
+/* 上波浪 */
+.wave-top {
+  animation: wave-right 20s linear infinite;
+}
+
+/* 下波浪 */
+.wave-bottom {
+  animation: wave-left 20s linear infinite;
+}
+
+/* 圖片位移 */
+@keyframes wave-right {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: 3623px;
+  }
+}
+
+@keyframes wave-left {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: -3623px;
+  }
+}
